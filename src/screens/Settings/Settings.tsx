@@ -8,9 +8,12 @@ import { Icon } from '@/components/Icon/Icon'
 import { Screen } from '@/components/Screen/Screen'
 import { Text } from '@/components/Text/Text'
 import { Tile, useTileColors } from '@/components/Tile/Tile'
+import { FLAGS } from '@/constants/flags'
 import { REQUEST_STATUS_KEY } from '@/hooks/useRequestStatus'
+import { useStaffSession } from '@/hooks/useStaffSession'
 import { useThemeMode } from '@/hooks/useThemeMode'
 import { AppearancePicker } from '@/screens/Settings/AppearancePicker'
+import { FlagRow } from '@/screens/Settings/FlagRow'
 import { LanguagePicker } from '@/screens/Settings/LanguagePicker'
 import { RequestUpdatesRow } from '@/screens/Settings/RequestUpdatesRow'
 import { clearDraft, useDraft } from '@/stores/draftStore'
@@ -24,6 +27,7 @@ export const Settings = () => {
     const queryClient = useQueryClient()
     const savedCodes = useSavedCodes()
     const draft = useDraft()
+    const { isStaff } = useStaffSession()
     const sky = useTileColors('sky')
     const peach = useTileColors('peach')
     const mint = useTileColors('mint')
@@ -62,76 +66,97 @@ export const Settings = () => {
             </Text>
             <LanguagePicker />
 
-            <Text variant="label" tone="muted" accessibilityRole="header" style={styles.section}>
-                {t('settings.notifications')}
-            </Text>
-            <RequestUpdatesRow />
+            {isStaff ? null : (
+                <>
+                    <Text variant="label" tone="muted" accessibilityRole="header" style={styles.section}>
+                        {t('settings.notifications')}
+                    </Text>
+                    <RequestUpdatesRow />
+                </>
+            )}
 
-            <Text variant="label" tone="muted" accessibilityRole="header" style={styles.section}>
-                {t('settings.privacy')}
-            </Text>
-            <View style={styles.row}>
-                <View
-                    style={[styles.stat, { backgroundColor: sky.background }]}
-                    accessible
-                    accessibilityLabel={t('settings.savedCodesCount', { n: savedCodes.length })}
-                >
-                    <Text variant="display" color={sky.ink}>
-                        {savedCodes.length}
+            {isStaff ? (
+                <>
+                    <Text variant="label" tone="muted" accessibilityRole="header" style={styles.section}>
+                        {t('settings.careTeam')}
                     </Text>
-                    <Text variant="caption" color={sky.ink}>
-                        {t('settings.savedCodes')}
-                    </Text>
-                </View>
-                <View
-                    style={[styles.stat, { backgroundColor: peach.background }]}
-                    accessible
-                    accessibilityLabel={t('settings.unsentDraftCount', { n: draftCount })}
-                >
-                    <Text variant="display" color={peach.ink}>
-                        {draftCount}
-                    </Text>
-                    <Text variant="caption" color={peach.ink}>
-                        {t('settings.unsentDraft')}
-                    </Text>
-                </View>
-                <View
-                    style={[styles.stat, styles.encrypted, { backgroundColor: mint.background }]}
-                    accessible
-                    accessibilityLabel={t('settings.encryptedLabel')}
-                >
-                    <Icon name="lock" color={mint.ink} size={30} />
-                    <Text variant="caption" color={mint.ink} numberOfLines={1} adjustsFontSizeToFit>
-                        {t('settings.encrypted')}
-                    </Text>
-                </View>
-            </View>
-            <Text variant="caption" tone="muted">
-                {t('settings.draftExpiry')}
-            </Text>
+                    <FlagRow flag={FLAGS.homeScriptureCarousel} />
+                </>
+            ) : null}
 
-            <Tile tint="rose" onPress={confirmClearAll} accessibilityLabel={t('settings.clearAll')} style={styles.clear}>
-                <Icon name="trash" color={rose.ink} size={20} />
-                <Text variant="bodyStrong" color={rose.ink}>
-                    {t('settings.clearAll')}
-                </Text>
-            </Tile>
-            <Text variant="caption" tone="muted">
-                {t('settings.clearHint')}
-            </Text>
+            {isStaff ? null : (
+                <>
+                    <Text variant="label" tone="muted" accessibilityRole="header" style={styles.section}>
+                        {t('settings.privacy')}
+                    </Text>
+                    <View style={styles.row}>
+                        <View
+                            style={[styles.stat, { backgroundColor: sky.background }]}
+                            accessible
+                            accessibilityLabel={t('settings.savedCodesCount', { n: savedCodes.length })}
+                        >
+                            <Text variant="display" color={sky.ink}>
+                                {savedCodes.length}
+                            </Text>
+                            <Text variant="caption" color={sky.ink}>
+                                {t('settings.savedCodes')}
+                            </Text>
+                        </View>
+                        <View
+                            style={[styles.stat, { backgroundColor: peach.background }]}
+                            accessible
+                            accessibilityLabel={t('settings.unsentDraftCount', { n: draftCount })}
+                        >
+                            <Text variant="display" color={peach.ink}>
+                                {draftCount}
+                            </Text>
+                            <Text variant="caption" color={peach.ink}>
+                                {t('settings.unsentDraft')}
+                            </Text>
+                        </View>
+                        <View
+                            style={[styles.stat, styles.encrypted, { backgroundColor: mint.background }]}
+                            accessible
+                            accessibilityLabel={t('settings.encryptedLabel')}
+                        >
+                            <Icon name="lock" color={mint.ink} size={30} />
+                            <Text variant="caption" color={mint.ink} numberOfLines={1} adjustsFontSizeToFit>
+                                {t('settings.encrypted')}
+                            </Text>
+                        </View>
+                    </View>
+                    <Text variant="caption" tone="muted">
+                        {t('settings.draftExpiry')}
+                    </Text>
+
+                    <Tile tint="rose" onPress={confirmClearAll} accessibilityLabel={t('settings.clearAll')} style={styles.clear}>
+                        <Icon name="trash" color={rose.ink} size={20} />
+                        <Text variant="bodyStrong" color={rose.ink}>
+                            {t('settings.clearAll')}
+                        </Text>
+                    </Tile>
+                    <Text variant="caption" tone="muted">
+                        {t('settings.clearHint')}
+                    </Text>
+                </>
+            )}
 
             <Tile style={styles.list}>
-                <Pressable
-                    onPress={() => router.push('/staff/SignIn')}
-                    accessibilityRole="button"
-                    style={styles.listRow}
-                >
-                    <Text variant="bodyStrong" style={styles.flex}>
-                        {t('settings.staffSignIn')}
-                    </Text>
-                    <Icon name="forward" color={colors.muted} size={18} />
-                </Pressable>
-                <View style={[styles.divider, { backgroundColor: `${colors.muted}30` }]} />
+                {isStaff ? null : (
+                    <>
+                        <Pressable
+                            onPress={() => router.push('/staff/SignIn')}
+                            accessibilityRole="button"
+                            style={styles.listRow}
+                        >
+                            <Text variant="bodyStrong" style={styles.flex}>
+                                {t('settings.staffSignIn')}
+                            </Text>
+                            <Icon name="forward" color={colors.muted} size={18} />
+                        </Pressable>
+                        <View style={[styles.divider, { backgroundColor: `${colors.muted}30` }]} />
+                    </>
+                )}
                 <View style={styles.listRow} accessible>
                     <Text variant="bodyStrong" style={styles.flex}>
                         {t('settings.version')}

@@ -1,3 +1,4 @@
+import { Image } from 'expo-image'
 import { Redirect, router } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -7,12 +8,17 @@ import { Icon } from '@/components/Icon/Icon'
 import { Screen } from '@/components/Screen/Screen'
 import { Text } from '@/components/Text/Text'
 import { Tile, useTileColors } from '@/components/Tile/Tile'
+import { FLAGS } from '@/constants/flags'
 import { DraftCard } from '@/screens/Home/DraftCard'
 import { SavedCodesList } from '@/screens/Home/SavedCodesList'
+import { ScriptureCarousel } from '@/screens/Home/ScriptureCarousel'
 import { SettingsButton } from '@/screens/Home/SettingsButton'
 import { removeExpiredDraft, startDraft, useDraft } from '@/stores/draftStore'
+import { useFlag } from '@/stores/flagsStore'
 import { useSavedCodes } from '@/stores/savedCodesStore'
 import { getStaffProfile } from '@/stores/staffProfileStore'
+
+const logo = require('../../../assets/images/splash-icon.png')
 
 export const Home = () => {
     const { t } = useTranslation()
@@ -22,6 +28,7 @@ export const Home = () => {
     const peach = useTileColors('peach')
     const sky = useTileColors('sky')
     const butter = useTileColors('butter')
+    const showScripture = useFlag(FLAGS.homeScriptureCarousel)
 
     const [openStaffSide] = useState(() => getStaffProfile() !== null)
 
@@ -53,16 +60,24 @@ export const Home = () => {
     }
 
     const footer = (
-        <Pressable onPress={() => router.push('/staff/SignIn')} accessibilityRole="button" style={styles.staff}>
-            <Text variant="label" tone="muted">
-                {t('home.staffSignIn')}
-            </Text>
-        </Pressable>
+        <>
+            {showScripture ? <ScriptureCarousel /> : null}
+            <Pressable onPress={() => router.push('/staff/SignIn')} accessibilityRole="button" style={styles.staff}>
+                <Text variant="label" tone="muted">
+                    {t('home.staffSignIn')}
+                </Text>
+            </Pressable>
+        </>
     )
 
     return (
         <Screen
-            left={<Text variant="heading">{t('home.appName')}</Text>}
+            left={
+                <View style={styles.brand}>
+                    <Image source={logo} style={styles.logo} contentFit="contain" accessible={false} />
+                    <Text variant="heading">{t('home.appName')}</Text>
+                </View>
+            }
             right={<SettingsButton />}
             footer={footer}
         >
@@ -187,4 +202,6 @@ const styles = StyleSheet.create({
     note: { flexDirection: 'row', alignItems: 'center', gap: 12 },
     flex: { flex: 1 },
     staff: { alignItems: 'center', paddingVertical: 12 },
+    brand: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+    logo: { width: 32, height: 32 },
 })

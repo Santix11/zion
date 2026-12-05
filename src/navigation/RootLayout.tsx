@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar'
 import { useEffect } from 'react'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
+import { useFlagSync } from '@/hooks/useFlagSync'
 import { useNotificationResponses } from '@/hooks/useNotificationResponses'
 import { useScreenOptions } from '@/hooks/useScreenOptions'
 import { ThemeProvider, useThemeMode } from '@/hooks/useThemeMode'
@@ -21,6 +22,7 @@ const RootStack = () => {
     const { theme } = useThemeMode()
     const screenOptions = useScreenOptions()
     useNotificationResponses()
+    useFlagSync()
 
     return (
         <>

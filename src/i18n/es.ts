@@ -60,6 +60,33 @@ export const es: typeof en = {
         },
     },
 
+    scripture: {
+        label: 'Versículos bíblicos',
+        position: 'Versículo {{n}} de {{total}}',
+        verses: {
+            galatians: {
+                reference: 'Gálatas 6:2',
+                text: 'Sobrellevad los unos las cargas de los otros; y cumplid así la ley de Cristo.',
+            },
+            firstPeter: {
+                reference: '1 Pedro 5:7',
+                text: 'Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros.',
+            },
+            psalms: {
+                reference: 'Salmos 46:1',
+                text: 'Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones.',
+            },
+            matthew: {
+                reference: 'Mateo 11:28',
+                text: 'Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar.',
+            },
+            romans: {
+                reference: 'Romanos 12:15',
+                text: 'Gozaos con los que se gozan: llorad con los que lloran.',
+            },
+        },
+    },
+
     careTypes: {
         hospital_visit: 'Visita al hospital',
         meal_delivery: 'Entrega de comida',
@@ -211,6 +238,15 @@ export const es: typeof en = {
         cleared: 'Datos guardados borrados',
         staffSignIn: 'Acceso del equipo de cuidado',
         version: 'Versión',
+        careTeam: 'Equipo de cuidado',
+        flags: {
+            home_scripture_carousel: {
+                label: 'Carrusel de versículos en Inicio',
+                hint: 'Muestra una tarjeta con versículos bíblicos que rotan en la pantalla de inicio de los miembros.',
+            },
+            saveError: 'No se guardó. Revise su conexión e inténtelo de nuevo.',
+            offline: 'Conéctese a internet para cambiar esto.',
+        },
     },
 
     staff: {

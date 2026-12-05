@@ -49,17 +49,12 @@ export const Screen: FC<ScreenProps> = ({ children, title, showBack = true, left
         <View style={styles.iconButton} />
     )
 
+    // Android's back gesture/button is disabled app-wide: only the on-screen buttons navigate.
     useFocusEffect(
         useCallback(() => {
-            if (!onBack) {
-                return
-            }
-            const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-                onBack()
-                return true
-            })
+            const subscription = BackHandler.addEventListener('hardwareBackPress', () => true)
             return () => subscription.remove()
-        }, [onBack]),
+        }, []),
     )
 
     return (

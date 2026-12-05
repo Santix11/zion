@@ -56,6 +56,33 @@ export const en = {
         },
     },
 
+    scripture: {
+        label: 'Bible verses',
+        position: 'Verse {{n}} of {{total}}',
+        verses: {
+            galatians: {
+                reference: 'Galatians 6:2',
+                text: 'Bear one another’s burdens, and so fulfill the law of Christ.',
+            },
+            firstPeter: {
+                reference: '1 Peter 5:7',
+                text: 'Casting all your worries on him, because he cares for you.',
+            },
+            psalms: {
+                reference: 'Psalm 46:1',
+                text: 'God is our refuge and strength, a very present help in trouble.',
+            },
+            matthew: {
+                reference: 'Matthew 11:28',
+                text: 'Come to me, all you who labor and are heavily burdened, and I will give you rest.',
+            },
+            romans: {
+                reference: 'Romans 12:15',
+                text: 'Rejoice with those who rejoice. Weep with those who weep.',
+            },
+        },
+    },
+
     careTypes: {
         hospital_visit: 'Hospital Visit',
         meal_delivery: 'Meal Delivery',
@@ -200,6 +227,15 @@ export const en = {
         cleared: 'Saved data cleared',
         staffSignIn: 'Care team sign in',
         version: 'Version',
+        careTeam: 'Care team',
+        flags: {
+            home_scripture_carousel: {
+                label: 'Home Scripture Carousel',
+                hint: 'Shows a rotating Bible verse card on the member home screen.',
+            },
+            saveError: "That didn't save. Check your connection and try again.",
+            offline: 'Connect to the internet to change this.',
+        },
     },
 
     staff: {

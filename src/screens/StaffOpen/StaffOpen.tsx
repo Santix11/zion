@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ActivityIndicator, RefreshControl } from 'react-native'
+import { ActivityIndicator, RefreshControl, StyleSheet, View } from 'react-native'
 
 import type { OpenSort } from '@/api/staff/requests'
 import { ChipGroup } from '@/components/ChipGroup/ChipGroup'
@@ -14,6 +14,7 @@ import { useIsOnline } from '@/hooks/useIsOnline'
 import { useOpenRequests } from '@/hooks/useStaffRequests'
 import { useThemeMode } from '@/hooks/useThemeMode'
 import type { Urgency } from '@/interfaces/CareRequest'
+import { SettingsButton } from '@/screens/Home/SettingsButton'
 import { UrgencySummary } from '@/screens/StaffOpen/UrgencySummary'
 import { codeMatches } from '@/utils/referenceCode'
 
@@ -68,7 +69,12 @@ export const StaffOpen = () => {
         <Screen
             showBack={false}
             left={<Text variant="title">{t('staff.open.title')}</Text>}
-            right={<StaffAccountButton />}
+            right={
+                <View style={styles.actions}>
+                    <SettingsButton />
+                    <StaffAccountButton />
+                </View>
+            }
             refreshControl={<RefreshControl refreshing={pulling} onRefresh={refresh} tintColor={colors.muted} />}
         >
             <SearchField value={search} onChangeText={setSearch} placeholder={t('staff.open.search')} />
@@ -85,3 +91,7 @@ export const StaffOpen = () => {
         </Screen>
     )
 }
+
+const styles = StyleSheet.create({
+    actions: { flexDirection: 'row', gap: 8 },
+})
