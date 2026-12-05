@@ -179,6 +179,8 @@ export const en = {
             light: 'Light',
             dark: 'Dark',
         },
+        language: 'Language',
+        languageSystem: 'Phone language',
         privacy: 'Privacy on this phone',
         notifications: 'Notifications',
         requestUpdates: 'Request updates',
@@ -219,6 +221,7 @@ export const en = {
         tabs: {
             open: 'Open',
             archive: 'Archive',
+            notifyLog: 'Notify Log',
         },
         open: {
             title: 'Open requests',
@@ -239,6 +242,15 @@ export const en = {
             hint: 'Completed requests stay here for the care team. They are never deleted.',
             empty: 'No completed requests yet.',
             completed: 'Completed {{date}}',
+        },
+        notifyLog: {
+            title: 'Notify Log',
+            hint: 'What members would be told each time a status changes.',
+            change: '{{from}} → {{to}}',
+            by: 'by {{name}}',
+            outsideApp: 'changed outside the app',
+            empty: "Nothing logged yet. Changing a request's status adds a line here.",
+            error: "We couldn't load the log. Pull down to try again.",
         },
         detail: {
             sent: 'Sent {{date}}',
@@ -277,7 +289,7 @@ export const en = {
             clearSearch: 'Clear search',
         },
         account: {
-            label: 'Account, signed in as {{name}}',
+            label: 'Sign out, signed in as {{name}}',
             signOutTitle: 'Sign out?',
             signOutMessage: 'Signed in as {{name}}. You will need your email and password to sign in again.',
             signOut: 'Sign out',

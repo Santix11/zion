@@ -49,6 +49,17 @@ export interface StaffRequestSummary {
     assignedName: string | null
 }
 
+export interface NotificationLogEntry {
+    id: number
+    code: string
+    oldStatus: RequestStatus | null
+    newStatus: RequestStatus
+    channel: ContactMethod
+    message: string
+    createdAt: string
+    changedByName: string | null
+}
+
 export interface StaffNote {
     id: string
     body: string

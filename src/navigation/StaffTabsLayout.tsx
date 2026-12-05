@@ -40,6 +40,13 @@ export const StaffTabsLayout = () => {
                     tabBarIcon: ({ color }) => <Icon name="archive" color={color as string} size={24} />,
                 }}
             />
+            <Tabs.Screen
+                name="NotifyLog/index"
+                options={{
+                    title: t('staff.tabs.notifyLog'),
+                    tabBarIcon: ({ color }) => <Icon name="bell" color={color as string} size={24} />,
+                }}
+            />
         </Tabs>
     )
 }

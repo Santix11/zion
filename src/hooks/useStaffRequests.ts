@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
+import { fetchNotificationLog } from '@/api/staff/notificationLog'
 import {
     addNote,
     fetchArchivedRequests,
@@ -17,6 +18,7 @@ export const staffKeys = {
     archive: ['staff', 'archive'] as const,
     request: (id: string) => ['staff', 'request', id] as const,
     members: ['staff', 'members'] as const,
+    notifyLog: ['staff', 'notifyLog'] as const,
 }
 
 export const useOpenRequests = (sort: OpenSort) =>
@@ -42,6 +44,12 @@ export const useStaffMembers = () =>
         queryKey: staffKeys.members,
         queryFn: fetchStaffMembers,
         staleTime: 10 * 60_000,
+    })
+
+export const useNotificationLog = () =>
+    useQuery({
+        queryKey: staffKeys.notifyLog,
+        queryFn: fetchNotificationLog,
     })
 
 export const useUpdateRequest = (id: string) => {

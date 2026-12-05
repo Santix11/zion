@@ -8,14 +8,6 @@ import { Text } from '@/components/Text/Text'
 import { useThemeMode } from '@/hooks/useThemeMode'
 import { useStaffProfile } from '@/stores/staffProfileStore'
 
-const initials = (name: string) =>
-    name
-        .split(' ')
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((part) => part[0].toUpperCase())
-        .join('')
-
 export const StaffAccountButton = () => {
     const { t } = useTranslation()
     const { colors } = useThemeMode().theme
@@ -40,11 +32,10 @@ export const StaffAccountButton = () => {
         <ScalePressable
             onPress={confirmSignOut}
             accessibilityLabel={t('staff.account.label', { name })}
-            accessibilityHint={t('staff.account.signOut')}
             style={[styles.button, { backgroundColor: colors.tile }]}
         >
             <Text variant="label" color={colors.skyInk}>
-                {initials(name)}
+                {t('staff.account.signOut')}
             </Text>
         </ScalePressable>
     )
@@ -52,8 +43,8 @@ export const StaffAccountButton = () => {
 
 const styles = StyleSheet.create({
     button: {
-        width: 44,
-        height: 44,
+        minHeight: 44,
+        paddingHorizontal: 14,
         borderRadius: 14,
         alignItems: 'center',
         justifyContent: 'center',

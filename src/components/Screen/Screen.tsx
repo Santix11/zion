@@ -66,8 +66,7 @@ export const Screen: FC<ScreenProps> = ({ children, title, showBack = true, left
         <SafeAreaView style={styles.flex} edges={['top', 'bottom']}>
             <KeyboardAvoidingView style={styles.flex} behavior="padding">
                 <View style={styles.topBar}>
-                    {left ?? topLeft}
-                    <View style={styles.flex} />
+                    <View style={styles.left}>{left ?? topLeft}</View>
                     {right}
                 </View>
                 <OfflineBanner />
@@ -84,6 +83,7 @@ export const Screen: FC<ScreenProps> = ({ children, title, showBack = true, left
 
 const styles = StyleSheet.create({
     flex: { flex: 1 },
+    left: { flex: 1, flexShrink: 1, alignItems: 'flex-start', marginRight: 12 },
     topBar: {
         flexDirection: 'row',
         alignItems: 'center',
