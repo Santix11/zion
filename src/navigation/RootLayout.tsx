@@ -7,16 +7,20 @@ import { StatusBar } from 'expo-status-bar'
 import { useEffect } from 'react'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
+import { useNotificationResponses } from '@/hooks/useNotificationResponses'
 import { useScreenOptions } from '@/hooks/useScreenOptions'
 import { ThemeProvider, useThemeMode } from '@/hooks/useThemeMode'
+import { setUpNotifications } from '@/services/pushNotifications'
 import { queryClient } from '@/services/queryClient'
 import { fontAssets } from '@/theme/fonts'
 
 SplashScreen.preventAutoHideAsync()
+setUpNotifications()
 
 const RootStack = () => {
     const { theme } = useThemeMode()
     const screenOptions = useScreenOptions()
+    useNotificationResponses()
 
     return (
         <>

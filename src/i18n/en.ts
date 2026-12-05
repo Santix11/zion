@@ -131,6 +131,19 @@ export const en = {
         done: 'Done',
     },
 
+    updates: {
+        cardTitle: 'Get updates on this phone?',
+        cardBody: "We'll send a notification when the care team updates this request. It never shows any details.",
+        turnOn: 'Turn on updates',
+        notNow: 'Not now',
+        on: "Updates are on. We'll let you know when this request changes.",
+        blocked: 'Notifications are turned off for Zion Care.',
+        openSettings: 'Open phone settings',
+        failed: "Couldn't turn on updates. Try again.",
+        offline: 'Connect to the internet to turn on updates.',
+        channelName: 'Request updates',
+    },
+
     statuses: {
         received: 'Received',
         in_review: 'In review',
@@ -167,6 +180,9 @@ export const en = {
             dark: 'Dark',
         },
         privacy: 'Privacy on this phone',
+        notifications: 'Notifications',
+        requestUpdates: 'Request updates',
+        requestUpdatesHint: 'A notification when the care team updates one of your saved requests. It never shows any details.',
         savedCodes: 'Saved codes',
         unsentDraft: 'Unsent draft',
         encrypted: 'Encrypted',

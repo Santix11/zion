@@ -27,6 +27,7 @@ const ICONS = {
     inbox: { ios: 'tray.full', android: 'inbox' },
     archive: { ios: 'archivebox', android: 'archive' },
     clear: { ios: 'xmark.circle.fill', android: 'cancel' },
+    bell: { ios: 'bell', android: 'notifications' },
 } as const
 
 export type IconName = keyof typeof ICONS

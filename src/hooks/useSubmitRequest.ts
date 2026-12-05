@@ -4,6 +4,7 @@ import { router } from 'expo-router'
 import { submitCareRequest } from '@/api/careRequests/submitCareRequest'
 import type { RequestDraft } from '@/interfaces/CareRequest'
 import { clearDraft, updateDraft } from '@/stores/draftStore'
+import { startUpdatesForNewCode } from '@/stores/pushStore'
 import { addSavedCode } from '@/stores/savedCodesStore'
 
 export const useSubmitRequest = () =>
@@ -20,6 +21,7 @@ export const useSubmitRequest = () =>
             if (draft.careType) {
                 addSavedCode(code, draft.careType)
             }
+            startUpdatesForNewCode(code)
             router.replace({ pathname: '/Confirmation', params: { code } })
             clearDraft()
         },

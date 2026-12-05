@@ -9,6 +9,8 @@ import { Icon, type IconName } from '@/components/Icon/Icon'
 import { Screen } from '@/components/Screen/Screen'
 import { Text } from '@/components/Text/Text'
 import { Tile, useTileColors, type TileTint } from '@/components/Tile/Tile'
+import { UpdatesCard } from '@/screens/Confirmation/UpdatesCard'
+import { stopUpdates } from '@/stores/pushStore'
 import { removeSavedCode, useSavedCodes } from '@/stores/savedCodesStore'
 import { spellOut } from '@/utils/referenceCode'
 
@@ -62,7 +64,14 @@ export const Confirmation = () => {
     const confirmRemove = () => {
         Alert.alert(t('home.saved.removeTitle'), t('home.saved.removeMessage'), [
             { text: t('common.cancel'), style: 'cancel' },
-            { text: t('common.remove'), style: 'destructive', onPress: () => removeSavedCode(code) },
+            {
+                text: t('common.remove'),
+                style: 'destructive',
+                onPress: () => {
+                    removeSavedCode(code)
+                    stopUpdates([code])
+                },
+            },
         ])
     }
 
@@ -109,6 +118,8 @@ export const Confirmation = () => {
                 />
                 <ActionTile tint="butter" icon="share" label={t('confirmation.share')} onPress={share} />
             </View>
+
+            {isSaved ? <UpdatesCard code={code} /> : null}
 
             {isSaved ? (
                 <View style={[styles.savedRow, { backgroundColor: success.background }]}>

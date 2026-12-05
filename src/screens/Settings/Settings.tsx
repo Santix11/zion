@@ -11,7 +11,9 @@ import { Tile, useTileColors } from '@/components/Tile/Tile'
 import { REQUEST_STATUS_KEY } from '@/hooks/useRequestStatus'
 import { useThemeMode } from '@/hooks/useThemeMode'
 import { AppearancePicker } from '@/screens/Settings/AppearancePicker'
+import { RequestUpdatesRow } from '@/screens/Settings/RequestUpdatesRow'
 import { clearDraft, useDraft } from '@/stores/draftStore'
+import { stopUpdates } from '@/stores/pushStore'
 import { clearSavedCodes, useSavedCodes } from '@/stores/savedCodesStore'
 import { clearStatusCache } from '@/stores/statusCacheStore'
 
@@ -29,6 +31,10 @@ export const Settings = () => {
     const draftCount = draft ? 1 : 0
 
     const clearAll = () => {
+        stopUpdates(
+            savedCodes.map(({ code }) => code),
+            { turnOff: true },
+        )
         clearSavedCodes()
         clearDraft()
         clearStatusCache()
@@ -49,6 +55,11 @@ export const Settings = () => {
                 {t('settings.appearance')}
             </Text>
             <AppearancePicker />
+
+            <Text variant="label" tone="muted" accessibilityRole="header" style={styles.section}>
+                {t('settings.notifications')}
+            </Text>
+            <RequestUpdatesRow />
 
             <Text variant="label" tone="muted" accessibilityRole="header" style={styles.section}>
                 {t('settings.privacy')}

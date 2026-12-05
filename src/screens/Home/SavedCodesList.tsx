@@ -8,6 +8,7 @@ import { Text } from '@/components/Text/Text'
 import { Tile } from '@/components/Tile/Tile'
 import { useThemeMode } from '@/hooks/useThemeMode'
 import type { SavedCode } from '@/interfaces/CareRequest'
+import { stopUpdates } from '@/stores/pushStore'
 import { removeSavedCode } from '@/stores/savedCodesStore'
 import { spellOut } from '@/utils/referenceCode'
 interface SavedCodesListProps {
@@ -25,7 +26,14 @@ export const SavedCodesList: FC<SavedCodesListProps> = ({ codes }) => {
     const confirmRemove = (code: string) => {
         Alert.alert(t('home.saved.removeTitle'), t('home.saved.removeMessage'), [
             { text: t('common.cancel'), style: 'cancel' },
-            { text: t('common.remove'), style: 'destructive', onPress: () => removeSavedCode(code) },
+            {
+                text: t('common.remove'),
+                style: 'destructive',
+                onPress: () => {
+                    removeSavedCode(code)
+                    stopUpdates([code])
+                },
+            },
         ])
     }
 

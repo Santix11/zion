@@ -21,7 +21,8 @@
         "foregroundImage": "./assets/images/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.hugo.canseco.zion"
+      "package": "com.hugo.canseco.zion",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "output": "server",
@@ -46,7 +47,15 @@
         }
       ],
       "expo-secure-store",
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#F18121",
+          "defaultChannel": "status-updates"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "626693221077",
+    "project_id": "zion-3fa7e",
+    "storage_bucket": "zion-3fa7e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:626693221077:android:a447c3b952aefe8e73505c",
+        "android_client_info": {
+          "package_name": "com.hugo.canseco.zion"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbsPBkZ3KjBtKDb94c5YJoVFEb32JkdMo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
